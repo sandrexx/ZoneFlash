@@ -1,0 +1,121 @@
+[
+ {
+  "install": "build/zone.cpk"
+ },
+ {
+  "expect_pkg": {
+   "name": "ZoneFlash",
+   "entries": 1,
+   "kind": "app"
+  }
+ },
+ {
+  "run": "ZoneFlash",
+  "entry": 0,
+  "seconds": 2
+ },
+ {
+  "expect_running": true
+ },
+ {
+  "expect_log": "ZoneFlash started, entry 0"
+ },
+ {
+  "expect_log": "zones read, 0 channels"
+ },
+ {
+  "expect_log": "pf1 = Band Up"
+ },
+ {
+  "screenshot": "build/shots/vuota.png"
+ },
+ {
+  "press": "DOWN",
+  "times": 2
+ },
+ {
+  "press": "MENU"
+ },
+ {
+  "wait": 0.5
+ },
+ {
+  "expect_no_log": "zone \\d+: "
+ },
+ {
+  "press": "EXIT"
+ },
+ {
+  "wait": 0.5
+ },
+ {
+  "expect_running": false
+ },
+ {
+  "run": "ZoneFlash",
+  "entry": 0,
+  "seconds": 2
+ },
+ {
+  "press": "HASH"
+ },
+ {
+  "wait": 0.6
+ },
+ {
+  "screenshot": "build/shots/pf1_set.png"
+ },
+ {
+  "expect_log": "pf1 set option \\d+ rc=0"
+ },
+ {
+  "expect_setting": "PF1",
+  "value": "ZoneFlash (app)"
+ },
+ {
+  "expect_setting": "PF1 Long",
+  "value": "Band Down"
+ },
+ {
+  "wait": 3.5
+ },
+ {
+  "screenshot": "build/shots/pf1_after.png"
+ },
+ {
+  "press": "EXIT"
+ },
+ {
+  "wait": 0.6
+ },
+ {
+  "expect_running": false
+ },
+ {
+  "press": "SIDE_A"
+ },
+ {
+  "wait": 1.5
+ },
+ {
+  "expect_running": true
+ },
+ {
+  "press": "HASH"
+ },
+ {
+  "wait": 0.6
+ },
+ {
+  "expect_no_log": "pf1 set"
+ },
+ {
+  "press": "EXIT"
+ },
+ {
+  "wait": 0.6
+ },
+ {
+  "expect_stack_free_min": 1024
+ }
+]

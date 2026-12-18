@@ -1,0 +1,76 @@
+{
+ "summary": "ZoneFlash opens the memory zones in one step: pick a zone, see its channels with name and frequency, and jump to one.",
+ "requires": [
+  "memory channels stored in zones (CEC Manager > Channels)",
+  "permission 'radio' (to move the selected slot to the channel, and to set PF1 when you press #)"
+ ],
+ "screens": [
+  {
+   "name": "ZONES",
+   "what": "the 10 zones as tiles in two columns: number, name and channels in use; a light blue bar marks the zone of the selected slot; empty zones are dimmed"
+  },
+  {
+   "name": "CHANNELS",
+   "what": "the channels of the opened zone as tiles in two columns: channel number, name and receive frequency; a light blue bar and name mark the channel in use"
+  }
+ ],
+ "keys": [
+  {
+   "key": "1-9, 0",
+   "action": "ZONES: open zone 1-9, 0 = zone 10"
+  },
+  {
+   "key": "UP / DOWN / LEFT / RIGHT",
+   "action": "move between the tiles; the channels scroll by themselves"
+  },
+  {
+   "key": "MENU",
+   "action": "ZONES: open the zone; CHANNELS: go to the channel and show the main screen"
+  },
+  {
+   "key": "EXIT",
+   "action": "CHANNELS: back to the zones; ZONES: leave"
+  },
+  {
+   "key": "#",
+   "action": "ZONES: make PF1 open ZoneFlash from the main screen; shown only while PF1 does something else"
+  }
+ ],
+ "how_to": [
+  {
+   "task": "open ZoneFlash with one key, or go back to it after choosing a channel",
+   "steps": [
+    "open ZoneFlash and press # on the zones screen: PF1 now opens ZoneFlash",
+    "press PF1 on the main screen; MENU shows the channels of the current zone",
+    "for another key use Setup > Keys and pick the app entry ZoneFlash"
+   ]
+  },
+  {
+   "task": "change channel",
+   "steps": [
+    "press the zone number",
+    "move to the channel with the arrow keys",
+    "press MENU"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can it change or delete my channels?",
+   "a": "No. It only reads them; it changes only which channel the selected slot uses."
+  },
+  {
+   "q": "PF1 no longer opens ZoneFlash after an update",
+   "a": "The radio drops the key binding when a package is replaced. Open ZoneFlash and press # again."
+  },
+  {
+   "q": "How do I get Band Up back on PF1?",
+   "a": "Setup > Keys > PF1 > Band Up."
+  }
+ ],
+ "limits": [
+  "does not edit, rename, move or delete channels or zones",
+  "does not transmit",
+  "works on the selected slot (A/B/C) only"
+ ]
+}
