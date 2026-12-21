@@ -116,6 +116,23 @@
   "wait": 0.6
  },
  {
+  "run": "ZoneFlash",
+  "entry": 0,
+  "seconds": 2
+ },
+ {
+  "expect_running": true
+ },
+ {
+  "press": "SIDE_B"
+ },
+ {
+  "wait": 0.6
+ },
+ {
+  "expect_running": false
+ },
+ {
   "expect_stack_free_min": 1024
  }
 ]

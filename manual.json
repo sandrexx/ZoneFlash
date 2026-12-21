@@ -11,7 +11,7 @@
   },
   {
    "name": "CHANNELS",
-   "what": "the channels of the opened zone as tiles in two columns: channel number, name and receive frequency; a light blue bar and name mark the channel in use"
+   "what": "the channels of the opened zone as tiles in two columns: channel number, name and receive frequency; a light blue bar and name mark the channel in use; shown first when the selected slot is on a memory channel"
   }
  ],
  "keys": [
@@ -28,8 +28,8 @@
    "action": "ZONES: open the zone; CHANNELS: go to the channel and show the main screen"
   },
   {
-   "key": "EXIT",
-   "action": "CHANNELS: back to the zones; ZONES: leave"
+   "key": "EXIT / PF2",
+   "action": "one step back - CHANNELS: to the zones; ZONES: leave"
   },
   {
    "key": "#",
@@ -38,16 +38,24 @@
  ],
  "how_to": [
   {
-   "task": "open ZoneFlash with one key, or go back to it after choosing a channel",
+   "task": "use PF2 for everything: open ZoneFlash and step back",
    "steps": [
-    "open ZoneFlash and press # on the zones screen: PF1 now opens ZoneFlash",
-    "press PF1 on the main screen; MENU shows the channels of the current zone",
-    "for another key use Setup > Keys and pick the app entry ZoneFlash"
+    "Setup > Keys > PF2: pick the app entry ZoneFlash",
+    "press PF2 on the main screen: the channels of the current zone (in VFO mode: the zones)",
+    "press PF2 again: the zones; once more: back to the main screen"
    ]
   },
   {
-   "task": "change channel",
+   "task": "open ZoneFlash with PF1",
    "steps": [
+    "open ZoneFlash and press # on the zones screen: PF1 now opens ZoneFlash",
+    "on a memory channel PF1 opens the channels of its zone; press EXIT or PF2 for the zones"
+   ]
+  },
+  {
+   "task": "change channel in another zone",
+   "steps": [
+    "press EXIT or PF2 when the channels are shown",
     "press the zone number",
     "move to the channel with the arrow keys",
     "press MENU"
@@ -60,12 +68,16 @@
    "a": "No. It only reads them; it changes only which channel the selected slot uses."
   },
   {
-   "q": "PF1 no longer opens ZoneFlash after an update",
-   "a": "The radio drops the key binding when a package is replaced. Open ZoneFlash and press # again."
+   "q": "PF1 or PF2 no longer opens ZoneFlash after an update",
+   "a": "The radio drops the key binding when a package is replaced. PF1: open ZoneFlash and press # again. PF2: Setup > Keys > PF2 > ZoneFlash."
   },
   {
    "q": "How do I get Band Up back on PF1?",
    "a": "Setup > Keys > PF1 > Band Up."
+  },
+  {
+   "q": "Why does it open the zones and not the channels?",
+   "a": "The selected slot is in VFO mode, so it is on no memory zone."
   }
  ],
  "limits": [

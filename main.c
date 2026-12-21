@@ -2,7 +2,7 @@
  * Copyright (C) 2026 IZ8UYT Sandro. Licence: GNU General Public License version 3.
  * It only reads the channels (no writing, no transmission): the "radio" permission is needed only to change the channel.
  * Screen 1: the 10 zones as 2 x 5 tiles (name, channels in use). Screen 2: the channels of the zone (name, frequency), scrolling.
- * Keys: UP / DOWN / LEFT / RIGHT move, 1..9 and 0 open a zone, MENU opens / goes to the channel, EXIT back / leave,
+ * Keys: UP / DOWN / LEFT / RIGHT move, 1..9 and 0 open a zone, MENU opens / goes to the channel, EXIT or PF2 one step back / leave,
  *       # (zones screen) binds PF1 of the main screen to ZoneFlash - only when the user presses it. */
 #include "cec_sdk.h"
 #include <string.h>
@@ -89,7 +89,10 @@ static void read_current(void)
     s_slot = ri.cur;
     cec_vfo_cfg_t v;
     s_cur_zone = s_cur_ch = -1;
-    if (radio->vfo_get(s_slot, &v) == 0 && v.ch_mode == 1) { s_cur_zone = v.zone; s_cur_ch = v.ch; }
+    if (radio->vfo_get(s_slot, &v) == 0 && v.ch_mode == 1) {
+        s_cur_zone = v.zone; s_cur_ch = v.ch;
+        if (s_cur_ch >= PER_ZONE) { s_cur_zone = s_cur_ch / PER_ZONE; s_cur_ch %= PER_ZONE; }   /* zones off: ch is the absolute index */
+    }
     dk_log("slot=%d zone=%d ch=%d", s_slot, s_cur_zone, s_cur_ch);
 }
 static void read_zones(void)
@@ -381,7 +384,7 @@ static void on_key(uint8_t type, uint8_t key)
         return;
     }
     if (type != EV_PRESS) return;
-    if (key == K_EXIT) {
+    if (key == K_EXIT || key == K_SIDE_B) {                         /* PF2 = EXIT: one step back */
         if (s_screen == 1) { s_screen = 0; draw(); } else dk->quit();
         return;
     }
@@ -423,6 +426,8 @@ const void *dock_main(int entry)
     read_pf1();
     s_screen = 0;
     s_zsel = s_cur_zone >= 0 ? s_cur_zone : 0;
+    /* on a memory channel: straight to the channels of its zone, so PF2 (bound to ZoneFlash) steps back channel > zones > out */
+    if (s_cur_zone >= 0 && s_cur_zone < ZONES && s_used[s_cur_zone]) { open_zone(s_cur_zone); return &CB; }
     draw();
     return &CB;
 }

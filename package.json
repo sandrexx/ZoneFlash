@@ -1,13 +1,13 @@
 {
   "name": "ZoneFlash",
-  "version": "1.3",
+  "version": "1.5",
   "author": "IZ8UYT Sandro",
   "desc": "Pick a zone, see its channels, jump to one",
   "kind": "app",
   "categories": [
     "utility"
   ],
-  "description": "ZoneFlash makes changing zone fast: the first screen shows the 10 memory zones as tiles with their names and how many channels each holds; press 1-9 / 0 or move with the arrow keys and MENU to open one. The second screen lists that zone's channels with name and frequency; MENU puts the selected slot on that channel and shows the main screen. Press # on the zones screen once and PF1 opens ZoneFlash from the main screen, with the current zone and channel already selected (it replaces Band Up on PF1; change it back in Setup > Keys). It only reads the channels: it never writes, deletes or transmits.",
+  "description": "ZoneFlash makes changing zone fast: the first screen shows the 10 memory zones as tiles with their names and how many channels each holds; press 1-9 / 0, or the arrow keys and MENU, to open one. The second screen lists that zone's channels with name and frequency; MENU puts the selected slot on that channel and shows the main screen. Opened from a memory channel it starts at the channels of that zone. PF2 or EXIT goes back one step: channels, zones, out. Bind PF2 to ZoneFlash in Setup > Keys and one key does it all: from the frequency back to the channels, the zones and out. Or press # on the zones screen once and PF1 opens ZoneFlash (it replaces Band Up on PF1; change it back in Setup > Keys). It only reads the channels: it never writes, deletes or transmits.",
   "perms": [
     "radio"
   ],
